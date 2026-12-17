@@ -60,6 +60,8 @@ sequenceDiagram
 2. **조회** — 에이전트가 `get_play_capabilities`의 `unity.registeredActions`에서 액션 이름과 인자 순서를 확인합니다.
 3. **실행** — [`perform_actions`](mcp/src/tools.ts#L1175-L1181)에 액션 이름과 씬 이름을 전달하면 [실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 해당 클래스의 `Execute`를 호출합니다.
 
+[기본 액션 목록과 교체 방법](docs/project-actions.md#기본-액션-목록)
+
 ## 테스트 전략
 
 [![MCP 서버 테스트](https://github.com/dev-yunseong/unity-play-mcp/actions/workflows/mcp-tests.yml/badge.svg?branch=develop)](https://github.com/dev-yunseong/unity-play-mcp/actions/workflows/mcp-tests.yml)
@@ -99,15 +101,6 @@ Codex를 기본 설정으로 실행한다면 **User**를 고르세요.<br>
 **Project** 설정을 쓰려면 `CODEX_HOME`을 프로젝트의 `.codex` 폴더로 지정하고 Codex를 실행해야 합니다.
 
 연결을 해제하려면 등록할 때 고른 범위에서 **Remove**를 누르세요.
-
-### 사용하기
-
-Play Mode에서 확인할 동작과 기대 결과를 에이전트에게 알려 주세요.<br>
-게임 상태를 읽기만 하거나, 입력을 보낸 뒤 상태가 어떻게 바뀌는지 확인할 수 있습니다.<br>
-[MCP 도구 설명](docs/observe-act-loop.md)
-
-게임 전용 액션을 등록했다면 Play Mode에서 에이전트에게 해당 액션을 실행해 달라고 요청하세요.<br>
-[게임 전용 액션 만들기](docs/project-actions.md) · [기본 액션 목록과 교체 방법](docs/project-actions.md#기본-액션-목록)
 
 ## 문제 해결
 
