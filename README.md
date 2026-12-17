@@ -20,9 +20,9 @@
 
 ## 아키텍처
 
-![코딩 에이전트와 MCP 서버는 표준 입출력으로, MCP 서버와 Unity 패키지는 WebSocket으로 요청과 결과를 주고받습니다.](docs/architecture.svg)
+![코딩 에이전트와 MCP 서버는 표준 입출력으로, MCP 서버와 게임 안의 Unity 패키지는 WebSocket으로 요청과 결과를 주고받습니다.](docs/architecture.svg)
 
-[MCP 서버](mcp/src/index.ts#L27-L29)는 에이전트의 도구 호출을 받아 [Unity 패키지](Packages/dev.yunseong.unityplaymcp/Runtime/AgentWebSocketServer.cs#L61-L73)에 [WebSocket](mcp/src/connection.ts#L113-L119)으로 명령을 보냅니다.<br>
+[MCP 서버](mcp/src/index.ts#L27-L29)는 에이전트의 도구 호출을 받아 실행 중인 게임 안의 [Unity 패키지](Packages/dev.yunseong.unityplaymcp/Runtime/AgentWebSocketServer.cs#L61-L73)에 [WebSocket](mcp/src/connection.ts#L113-L119)으로 명령을 보냅니다.<br>
 Unity는 가상 입력을 실행하고 장면 상태를 돌려줍니다. MCP 서버는 이 상태를 기대 조건과 비교합니다.
 
 ## 게임 테스트 흐름
