@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="260" viewBox="0 0 990 260">
+<title>게임별 액션 등록과 실행</title><desc>Unity 패키지가 게임 프로젝트의 C# 액션을 찾아 등록합니다. 에이전트는 MCP 서버를 통해 목록을 조회하고 이름으로 액션을 실행합니다.</desc>
+<rect width="990" height="260" fill="white"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" text-anchor="middle" fill="#252525">
+<rect x="350" y="14" width="620" height="232" fill="#f7f7f7" stroke="#555" stroke-width="1.4"/>
+<text x="660" y="46" font-size="18">실행 중인 Unity 게임</text>
+<rect x="20" y="65" width="215" height="155" fill="white" stroke="#555" stroke-width="1.4"/>
+<rect x="377" y="65" width="205" height="155" fill="white" stroke="#555" stroke-width="1.4"/>
+<rect x="738" y="65" width="205" height="155" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="127" y="101" font-size="19" font-weight="bold">MCP 서버</text>
+<text x="127" y="134" font-size="16">get_play_capabilities</text>
+<text x="127" y="197" font-size="16">perform_actions</text>
+<text x="480" y="101" font-size="19" font-weight="bold">Unity 패키지</text>
+<text x="480" y="134" font-size="16">ActionRegistry</text>
+<text x="480" y="197" font-size="16">ActionExecutor</text>
+<text x="840" y="101" font-size="19" font-weight="bold">게임 전용 액션</text>
+<text x="840" y="134" font-size="16">load_test_scene</text>
+<text x="840" y="197" font-size="16">LoadTestSceneAction</text>
+<path d="M377 128H244" stroke="#555" stroke-width="1.4"/>
+<path transform="translate(236 128) scale(-1 1)" d="M0 0L-11 -5L-8 0L-11 5Z" fill="#555"/>
+<text x="293.5" y="117" font-size="16">액션 목록</text>
+<path d="M235 191H368" stroke="#555" stroke-width="1.4"/>
+<path transform="translate(376 191) scale(1 1)" d="M0 0L-11 -5L-8 0L-11 5Z" fill="#555"/>
+<text x="292.5" y="180" font-size="16">실행 요청</text>
+<path d="M738 128H591" stroke="#555" stroke-width="1.4"/>
+<path transform="translate(583 128) scale(-1 1)" d="M0 0L-11 -5L-8 0L-11 5Z" fill="#555"/>
+<text x="660.5" y="117" font-size="16">이름 · 인자</text>
+<path d="M582 191H729" stroke="#555" stroke-width="1.4"/>
+<path transform="translate(737 191) scale(1 1)" d="M0 0L-11 -5L-8 0L-11 5Z" fill="#555"/>
+<text x="659.5" y="180" font-size="16">Execute 호출</text>
+</g></svg>

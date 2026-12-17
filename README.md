@@ -14,7 +14,7 @@
 
 - **가상 입력** — 게임 안에서 입력을 보내므로 개발자는 테스트 중에도 마우스와 키보드를 계속 사용할 수 있습니다.
 - **결과 확인** — 입력 전후의 장면과 오브젝트 상태를 비교하고 화면을 캡처합니다.
-- **게임별 확장** — 프로젝트에 작성한 C# 액션을 MCP 도구로 등록합니다.
+- **게임별 확장** — 게임 프로젝트에 C# 액션을 추가하면 에이전트가 이름으로 호출할 수 있습니다.
 
 [아키텍처](#아키텍처) · [동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-검증) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#문제-해결)
 
@@ -29,18 +29,17 @@ Unity는 가상 입력을 실행하고 장면 상태를 돌려줍니다. MCP 서
 
 ### 시작 버튼 입력과 로비 진입 확인
 
-Unity가 클릭을 받아도 로딩이 끝나야 로비가 보입니다.<br>
-Unity Play MCP는 **입력 처리 여부와 게임 상태의 변화를 따로 보고**합니다.
-
 > 시작 버튼을 누르고 로비에 방 만들기 버튼이 나타나는지 확인해 줘. 결과 화면도 캡처해 줘.
 
-| 단계 | 에이전트가 확인하는 내용 |
-| --- | --- |
-| `observe` | 현재 화면에서 시작 버튼을 찾습니다. |
-| `act_and_observe` → `execution` | Unity가 버튼 입력을 받았는지 확인합니다. |
-| `act_and_observe` → `outcome` | 방 만들기 버튼이 나타났는지 확인합니다. |
+시작 버튼을 클릭한 뒤 제한 시간 안에 **방 만들기** 버튼이 나타나지 않은 경우입니다.
 
-로딩 중이라면 시작 버튼을 다시 누르지 않고 `observe`로 화면을 다시 읽을 수 있습니다.
+| 단계 | 확인 내용 | 결과 |
+| --- | --- | --- |
+| `observe` | 시작 버튼 위치 확인 | 버튼 발견 |
+| `act_and_observe` → `execution.status` | 시작 버튼 클릭 | `completed` |
+| `act_and_observe` → `outcome.status` | 방 만들기 버튼 표시 여부 | `not_observed` |
+
+[클릭을 반복하지 않고](mcp/test/play-act.test.ts#L106-L115) `observe`로 로비 진입 여부를 다시 확인할 수 있습니다.
 
 ### 입력부터 결과 확인까지
 
@@ -61,7 +60,7 @@ sequenceDiagram
 
 ## 입력 성공과 테스트 통과의 구분
 
-버튼 클릭이 처리돼도 다음 장면을 관찰하지 못할 수 있습니다. 확인할 조건이나 입력 이후의 관찰 결과가 없으면 서버는 판정을 보류합니다.
+기대 조건이 없거나 입력 후 상태를 읽지 못하면 `outcome.status`는 `unknown`입니다.
 
 ```typescript
 const hasExpectation = (prepared.expect.length > 0) || evidence.length > 0;
@@ -86,9 +85,13 @@ if (!hasExpectation || after === undefined) {
 
 ### 게임 전용 액션 등록과 검증
 
-테스트 씬 열기처럼 특정 게임에서만 필요한 동작은 게임 프로젝트의 C# 클래스로 정의합니다.<br>
-클래스가 `IUnityAction`을 구현하고 `[UnityAction]`으로 이름과 인자를 선언하면 MCP 서버가 도구로 등록합니다.<br>
-액션을 추가할 때마다 SDK와 MCP 서버를 수정할 필요가 없습니다.
+![Unity 패키지가 게임 프로젝트의 액션을 찾아 등록하고 MCP 서버의 요청에 따라 실행하는 과정](docs/project-actions.svg)
+
+게임 프로젝트에 [테스트 씬을 여는 C# 클래스](docs/project-actions.md)를 추가하면 SDK와 MCP 서버를 수정하지 않고도 `load_test_scene`을 호출할 수 있습니다.
+
+1. **등록** — `IUnityAction`을 구현하고 `[UnityAction]`에 이름과 인자를 선언하면 [Unity 패키지가 액션을 등록합니다](Packages/dev.yunseong.unityplaymcp/Runtime/Actions/ActionRegistry.cs).
+2. **조회** — 에이전트가 `get_play_capabilities`의 `unity.registeredActions`에서 액션 이름과 인자 순서를 확인합니다.
+3. **실행** — [`perform_actions`](mcp/src/tools.ts#L1175-L1181)에 액션 이름과 씬 이름을 전달하면 [실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 해당 클래스의 `Execute`를 호출합니다.
 
 ## 테스트 전략
 
