@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="200" viewBox="0 0 990 200">
+<title>Unity Play MCP 아키텍처</title>
+<desc>코딩 에이전트는 표준 입출력으로 MCP 서버와 통신합니다. MCP 서버는 실행 중인 Unity 게임 내부의 C# 패키지와 WebSocket으로 통신합니다.</desc>
+<rect width="990" height="200" fill="#ffffff"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" text-anchor="middle" fill="#252525">
+<rect x="700" y="14" width="270" height="172" fill="#f7f7f7" stroke="#777" stroke-width="1.4"/>
+<text x="835" y="47" font-size="18">실행 중인 Unity 게임</text>
+<rect x="20" y="70" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="125" y="106" font-size="19" font-weight="bold">코딩 에이전트</text>
+<text x="125" y="134" font-size="16" fill="#505050">MCP 클라이언트</text>
+<rect x="375" y="70" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="480" y="106" font-size="19" font-weight="bold">MCP 서버</text>
+<text x="480" y="134" font-size="16" fill="#505050">TypeScript · Node.js</text>
+<rect x="730" y="70" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="835" y="106" font-size="19" font-weight="bold">Unity 패키지</text>
+<text x="835" y="134" font-size="16" fill="#505050">C#</text>
+<g transform="translate(230 112)">
+<path d="M8 0H137" stroke="#555" stroke-width="1.4"/>
+<path d="M1 0L12 -5L9 0L12 5Z M144 0L133 -5L136 0L133 5Z" fill="#555"/>
+<text x="72.5" y="-12" font-size="16">stdio</text></g>
+<g transform="translate(585 112)">
+<path d="M8 0H137" stroke="#555" stroke-width="1.4"/>
+<path d="M1 0L12 -5L9 0L12 5Z M144 0L133 -5L136 0L133 5Z" fill="#555"/>
+<text x="57" y="-12" font-size="16">WebSocket</text></g>
+</g></svg>
