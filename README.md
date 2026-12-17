@@ -23,25 +23,13 @@
 ![코딩 에이전트와 MCP 서버는 표준 입출력으로, MCP 서버와 게임 안의 Unity 패키지는 WebSocket으로 요청과 결과를 주고받습니다.](docs/architecture.svg)
 
 [MCP 서버](mcp/src/index.ts#L27-L29)는 에이전트의 도구 호출을 받아 실행 중인 게임 안의 [Unity 패키지](Packages/dev.yunseong.unityplaymcp/Runtime/AgentWebSocketServer.cs#L61-L73)에 [WebSocket](mcp/src/connection.ts#L113-L119)으로 명령을 보냅니다.<br>
-Unity는 가상 입력을 실행하고 장면 상태를 돌려줍니다. MCP 서버는 이 상태를 기대 조건과 비교합니다.
+Unity 패키지는 가상 입력을 처리하고 장면과 오브젝트 상태를 MCP 서버에 돌려줍니다.
 
-## 게임 테스트 흐름
+## 사용 예시
 
 ### 시작 버튼 입력과 로비 진입 확인
 
-> 시작 버튼을 누르고 로비에 방 만들기 버튼이 나타나는지 확인해 줘. 결과 화면도 캡처해 줘.
-
-시작 버튼을 클릭한 뒤 제한 시간 안에 **방 만들기** 버튼이 나타나지 않은 경우입니다.
-
-| 단계 | 확인 내용 | 결과 |
-| --- | --- | --- |
-| `observe` | 시작 버튼 위치 확인 | 버튼 발견 |
-| `act_and_observe` → `execution.status` | 시작 버튼 클릭 | `completed` |
-| `act_and_observe` → `outcome.status` | 방 만들기 버튼 표시 여부 | `not_observed` |
-
-[클릭을 반복하지 않고](mcp/test/play-act.test.ts#L106-L115) `observe`로 로비 진입 여부를 다시 확인할 수 있습니다.
-
-### 입력부터 결과 확인까지
+> 시작 버튼을 누르고 로비에 방 만들기 버튼이 나타나는지 확인해 줘.
 
 ```mermaid
 sequenceDiagram
@@ -49,37 +37,16 @@ sequenceDiagram
     participant M as MCP 서버
     participant U as Unity
     A->>M: observe
-    M->>U: 장면과 버튼 조회
+    M->>U: 현재 장면 조회
     U-->>M: 화면 상태
-    M-->>A: 버튼 정보
+    M-->>A: 시작 버튼 정보
     A->>M: act_and_observe
-    M->>U: 버튼 클릭 후 상태 조회
-    U-->>M: 입력 처리 내역과 관찰 결과
-    M-->>A: execution과 outcome
+    M->>U: 시작 버튼 클릭 후 장면 조회
+    U-->>M: 입력 처리 내역과 화면 상태
+    M-->>A: 클릭 처리 여부와 방 만들기 버튼 관찰 결과
 ```
 
-## 입력 성공과 테스트 통과의 구분
-
-기대 조건이 없거나 입력 후 상태를 읽지 못하면 `outcome.status`는 `unknown`입니다.
-
-```typescript
-const hasExpectation = (prepared.expect.length > 0) || evidence.length > 0;
-if (!hasExpectation || after === undefined) {
-  return {
-    status: "unknown",
-    evidence,
-    unmet: [...unmet, ...(hasExpectation ? [] : ["No expect or provider outcome predicate was given, so success cannot be judged."])],
-  };
-}
-```
-
-[결과 판정 · play-act.ts L593–600](https://github.com/dev-yunseong/unity-play-mcp/blob/1ce621eafe36a88bdfc706a727898db6444d6f7f/mcp/src/play-act.ts#L593-L600)
-
-| 결과 | 해석 | 다음 확인 |
-| --- | --- | --- |
-| `confirmed` | 모든 확인 조건이 충족됨 | 관찰 근거 확인 |
-| `unknown` | 판단에 필요한 정보 부족 | 조건을 지정하거나 장면 재조회 |
-| `not_observed` | 기대한 변화가 관찰되지 않음 | 로딩 상태와 미충족 조건 확인 |
+에이전트는 방 만들기 버튼이 보이지 않으면 시작 버튼을 다시 누르지 않고 `observe`로 화면을 다시 확인할 수 있습니다.
 
 ## 게임별 기능 확장
 
