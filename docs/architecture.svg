@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="144" viewBox="0 0 960 144" content="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&lt;diagram id=&quot;architecture&quot; name=&quot;Unity Play MCP&quot;&gt;&lt;mxGraphModel page=&quot;0&quot; grid=&quot;1&quot;&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&lt;mxCell id=&quot;n0&quot; value=&quot;&amp;lt;b&amp;gt;코딩 에이전트&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size:16px&amp;quot; color=&amp;quot;#505050&amp;quot;&amp;gt;MCP 클라이언트&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=19;fillColor=#ffffff;strokeColor=#555555;fontColor=#252525;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;20&quot; y=&quot;30&quot; width=&quot;210&quot; height=&quot;84&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;n1&quot; value=&quot;&amp;lt;b&amp;gt;MCP 서버&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size:16px&amp;quot; color=&amp;quot;#505050&amp;quot;&amp;gt;TypeScript · Node.js&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=19;fillColor=#ffffff;strokeColor=#555555;fontColor=#252525;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;375&quot; y=&quot;30&quot; width=&quot;210&quot; height=&quot;84&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;n2&quot; value=&quot;&amp;lt;b&amp;gt;Unity 패키지&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size:16px&amp;quot; color=&amp;quot;#505050&amp;quot;&amp;gt;C# · 게임 런타임&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=19;fillColor=#ffffff;strokeColor=#555555;fontColor=#252525;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;730&quot; y=&quot;30&quot; width=&quot;210&quot; height=&quot;84&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e0&quot; value=&quot;stdio&quot; style=&quot;edgeStyle=none;rounded=0;html=1;startArrow=classic;endArrow=classic;fontSize=16;strokeColor=#555555;verticalAlign=bottom;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;n0&quot; target=&quot;n1&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint y=&quot;-7&quot; as=&quot;offset&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e1&quot; value=&quot;WebSocket&quot; style=&quot;edgeStyle=none;rounded=0;html=1;startArrow=classic;endArrow=classic;fontSize=16;strokeColor=#555555;verticalAlign=bottom;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;n1&quot; target=&quot;n2&quot;&gt;&lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;mxPoint y=&quot;-7&quot; as=&quot;offset&quot;/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;">
+<title>Unity Play MCP 아키텍처</title>
+<rect width="960" height="144" fill="#ffffff"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" text-anchor="middle" fill="#252525">
+<rect x="20" y="30" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="125" y="66" font-size="19" font-weight="bold">코딩 에이전트</text>
+<text x="125" y="94" font-size="16" fill="#505050">MCP 클라이언트</text>
+<rect x="375" y="30" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="480" y="66" font-size="19" font-weight="bold">MCP 서버</text>
+<text x="480" y="94" font-size="16" fill="#505050">TypeScript · Node.js</text>
+<rect x="730" y="30" width="210" height="84" fill="white" stroke="#555" stroke-width="1.4"/>
+<text x="835" y="66" font-size="19" font-weight="bold">Unity 패키지</text>
+<text x="835" y="94" font-size="16" fill="#505050">C# · 게임 런타임</text>
+<g transform="translate(230 72)">
+<path d="M8 0H137" stroke="#555" stroke-width="1.4"/>
+<path d="M1 0L12 -5L9 0L12 5Z M144 0L133 -5L136 0L133 5Z" fill="#555"/>
+<text x="72.5" y="-12" font-size="16">stdio</text></g>
+<g transform="translate(585 72)">
+<path d="M8 0H137" stroke="#555" stroke-width="1.4"/>
+<path d="M1 0L12 -5L9 0L12 5Z M144 0L133 -5L136 0L133 5Z" fill="#555"/>
+<text x="72.5" y="-12" font-size="16">WebSocket</text></g>
+</g></svg>
