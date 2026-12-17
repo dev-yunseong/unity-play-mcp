@@ -4,6 +4,7 @@
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-387D35?style=flat-square&logo=nodedotjs&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 ## 📋 프로젝트 개요
 
@@ -15,7 +16,7 @@
 - **결과 확인** — 입력 전후의 장면과 오브젝트 상태를 비교하고 화면을 캡처합니다.
 - **게임별 확장** — 프로젝트에 작성한 C# 액션을 MCP 도구로 등록합니다.
 
-[동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-검증) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#-문제-해결)
+[배포 구조](#deployment) · [동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-검증) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#-문제-해결)
 
 ## 🛠 기술 스택
 
@@ -85,6 +86,33 @@ if (!hasExpectation || after === undefined) {
 ### 게임 전용 액션 등록과 검증
 
 테스트 씬 열기처럼 특정 게임에서만 필요한 동작은 게임 프로젝트의 C# 클래스로 정의합니다. 클래스가 `IUnityAction`을 구현하고 `[UnityAction]`으로 이름과 인자를 선언하면 MCP 서버가 도구로 등록합니다. 액션을 추가할 때마다 SDK와 MCP 서버를 수정할 필요가 없습니다.
+
+<a id="deployment"></a>
+
+## 📦 배포 아키텍처
+
+Unity 패키지는 Git 태그로 설치하고 MCP 서버는 npm에서 받습니다. 두 패키지의 버전이 다를 수 있어 릴리스 시 Unity가 요구하는 MCP 서버 버전을 함께 확인합니다.
+
+```mermaid
+flowchart TB
+    A["GitHub Release 발행"] --> B["GitHub Actions · 태그와 호환 버전 검증"]
+    B --> C{"MCP 코드 변경 여부"}
+    C -->|변경| D["npm 패키지 무결성 확인 및 게시"]
+    C -->|유지| E["기존 npm 버전 사용"]
+    D --> F["latest 태그 갱신"]
+    E --> F
+    F -->|Git URL| G["Unity Package Manager"]
+    H["npm 레지스트리"] --> I["로컬 MCP 서버"]
+    D --> H
+    G --> J["Unity 패키지"]
+    J <-->|WebSocket| I
+```
+
+### 릴리스 검증
+
+- **버전 확인** — 릴리스 태그와 Unity 패키지 버전을 대조하고, 에디터와 런타임에 지정된 서버 버전이 MCP 패키지 버전과 일치하는지 검사합니다.
+- **중복 게시 방지** — 같은 버전이 npm에 있으면 패키지의 무결성 값을 비교합니다. 값이 같으면 기존 버전을 사용하고, 다르면 배포를 중단합니다.
+- **수동 검증** — [릴리스 워크플로](.github/workflows/publish-mcp.yml)를 수동 실행하면 지정한 태그를 검사합니다. npm 게시와 `latest` 갱신은 릴리스 발행 시에만 수행합니다.
 
 ## ✅ 테스트 전략
 
