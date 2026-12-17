@@ -16,7 +16,7 @@
 - **결과 확인** — 입력 전후의 장면과 오브젝트 상태를 비교하고 화면을 캡처합니다.
 - **게임별 확장** — 게임 프로젝트에 C# 액션을 추가하면 에이전트가 이름으로 호출할 수 있습니다.
 
-[아키텍처](#아키텍처) · [동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-검증) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#문제-해결)
+[아키텍처](#아키텍처) · [동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-실행) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#문제-해결)
 
 ## 아키텍처
 
@@ -50,17 +50,57 @@ sequenceDiagram
 
 ## 게임별 기능 확장
 
-### 게임 전용 액션 등록과 검증
+### 게임 전용 액션 등록과 실행
 
 ![Unity 패키지가 게임 프로젝트의 액션을 찾아 등록하고 MCP 서버의 요청에 따라 실행하는 과정](docs/project-actions.svg)
 
-게임 프로젝트에 [테스트 씬을 여는 C# 클래스](docs/project-actions.md)를 추가하면 SDK와 MCP 서버를 수정하지 않고도 `load_test_scene`을 호출할 수 있습니다.
+[Unity 패키지](Packages/dev.yunseong.unityplaymcp/Runtime/Actions/ActionRegistry.cs)가 게임 프로젝트의 `IUnityAction` 구현체를 찾아 등록합니다.<br>
+에이전트는 `get_play_capabilities`로 액션 목록을 조회하고 [`perform_actions`](mcp/src/tools.ts#L1175-L1182)로 실행합니다.
 
-1. **등록** — `IUnityAction`을 구현하고 `[UnityAction]`에 이름과 인자를 선언하면 [Unity 패키지가 액션을 등록합니다](Packages/dev.yunseong.unityplaymcp/Runtime/Actions/ActionRegistry.cs).
-2. **조회** — 에이전트가 `get_play_capabilities`의 `unity.registeredActions`에서 액션 이름과 인자 순서를 확인합니다.
-3. **실행** — [`perform_actions`](mcp/src/tools.ts#L1175-L1181)에 액션 이름과 씬 이름을 전달하면 [실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 해당 클래스의 `Execute`를 호출합니다.
+### 예시) 테스트 씬 열기
 
-[기본 액션 목록과 교체 방법](docs/project-actions.md#기본-액션-목록)
+SDK와 MCP 서버를 수정할 필요 없이 게임 프로젝트에 `Assets/LoadTestSceneAction.cs`를 추가합니다.
+
+```csharp
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityPlayMcp;
+using UnityPlayMcp.Protocol.Dto;
+
+[UnityAction("load_test_scene", "Load a scene included in Build Settings.", "[scene: string]")]
+public sealed class LoadTestSceneAction : IUnityAction
+{
+    public IEnumerator Execute(int id, List<object> parameters, Action<ActionResultDto> completed)
+    {
+        if (parameters.Count != 1 || !(parameters[0] is string scene)
+            || string.IsNullOrWhiteSpace(scene) || !Application.CanStreamedLevelBeLoaded(scene))
+        {
+            completed(ActionResultDto.Failure(id, "Pass a scene name from Build Settings."));
+            yield break;
+        }
+
+        yield return SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+        completed(ActionResultDto.Success(id, SceneManager.GetActiveScene().name));
+    }
+}
+```
+
+Build Settings에 등록된 `Lobby` 씬을 여는 `perform_actions` 호출 예시입니다.
+
+```json
+{
+  "actions": [
+    { "method": "unity_action", "name": "load_test_scene", "params": ["Lobby"] }
+  ]
+}
+```
+
+[실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 `Execute`를 호출하면 씬 로딩이 끝난 뒤 활성 씬 이름을 반환합니다.
+
+[게임 전용 액션 만들기](docs/project-actions.md) · [기본 액션 목록과 교체 방법](docs/project-actions.md#기본-액션-목록)
 
 ## 테스트 전략
 
