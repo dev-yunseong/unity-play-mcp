@@ -2,17 +2,9 @@
 
 ![Unity](https://img.shields.io/badge/Unity-222222?style=flat-square&logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![uGUI](https://img.shields.io/badge/uGUI-333333?style=flat-square&logo=unity&logoColor=white)
-![TextMesh Pro](https://img.shields.io/badge/TextMesh%20Pro-333333?style=flat-square&logo=unity&logoColor=white)
-![Newtonsoft.Json](https://img.shields.io/badge/Newtonsoft.Json-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-387D35?style=flat-square&logo=nodedotjs&logoColor=white)
 ![MCP SDK](https://img.shields.io/badge/MCP%20SDK-222222?style=flat-square&logo=modelcontextprotocol&logoColor=white)
-![WebSocket](https://img.shields.io/badge/WebSocket-35495E?style=flat-square)
-![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)
-![npm](https://img.shields.io/badge/npm-CB3837?style=flat-square&logo=npm&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 ## 프로젝트 개요
 
