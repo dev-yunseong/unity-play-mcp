@@ -16,26 +16,23 @@
 - **화면 상태 확인** — 현재 장면의 GameObject 계층과 활성 상태 조회, 화면 캡처
 - **게임별 확장** — 게임 프로젝트에 C# 클래스를 추가해 전용 액션 등록
 
-[아키텍처](#아키텍처) · [동작 예시](#시작-버튼-입력과-로비-진입-확인) · [게임별 확장](#게임-전용-액션-등록과-실행) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#문제-해결)
+[아키텍처](#아키텍처) · [동작 예시](#사용-예시) · [게임별 확장](#게임별-기능-확장) · [설치](#설치) · [에이전트 연결](#에이전트-연결) · [도구 목록](docs/observe-act-loop.md) · [문제 해결](#문제-해결)
 
 ## 아키텍처
 
 ![코딩 에이전트와 MCP 서버는 표준 입출력으로, MCP 서버와 게임 안의 Unity 패키지는 WebSocket으로 통신합니다.](docs/architecture.svg)
 
 - [MCP 서버](mcp/src/index.ts#L27-L29) — 에이전트의 도구 호출을 [WebSocket](mcp/src/connection.ts#L113-L119)으로 게임 안의 [Unity 패키지](Packages/dev.yunseong.unityplaymcp/Runtime/AgentWebSocketServer.cs#L61-L73)에 전달
-- **Unity 패키지** — 입력 처리 후 장면과 오브젝트 상태 반환
 
 ## 사용 예시
-
-### 시작 버튼 입력과 로비 진입 확인
+<a id="시작-버튼-입력과-로비-진입-확인"></a>
 
 > 시작 버튼을 누르고 로비에 방 만들기 버튼이 나타나는지 확인해 줘.
 
 ![에이전트가 observe로 시작 버튼을 찾고 act_and_observe로 클릭한 뒤 로비 화면을 조회하는 과정](docs/architecture/unity-observe.svg)
+<a id="게임-전용-액션-등록과-실행"></a>
 
 ## 게임별 기능 확장
-
-### 게임 전용 액션 등록과 실행
 
 ![Unity 패키지가 게임 프로젝트의 액션을 찾아 등록하고 MCP 서버의 요청에 따라 실행하는 과정](docs/project-actions.svg)
 
@@ -45,7 +42,7 @@
 
 ### 예시) 테스트 씬 열기
 
-- **추가할 파일** — `Assets/LoadTestSceneAction.cs` 한 개. SDK와 MCP 서버 수정 없이 확장
+`Assets/LoadTestSceneAction.cs`
 
 ```csharp
 using System;
@@ -74,7 +71,7 @@ public sealed class LoadTestSceneAction : IUnityAction
 }
 ```
 
-- **호출 예시** — Build Settings에 등록된 `Lobby` 씬 열기
+- **호출 예시** — Build Settings에 등록된 `Lobby` 씬 지정
 
 ```json
 {
@@ -84,7 +81,7 @@ public sealed class LoadTestSceneAction : IUnityAction
 }
 ```
 
-- **반환값** — [실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 `Execute`를 호출하고 로딩이 끝나면 활성 씬 이름 반환
+- **반환값** — [실행기](Packages/dev.yunseong.unityplaymcp/Runtime/ActionExecutor.cs#L55)가 로딩 완료 후 활성 씬 이름 반환
 
 [게임 전용 액션 만들기](docs/project-actions.md) · [기본 액션 목록과 교체 방법](docs/project-actions.md#기본-액션-목록)
 
